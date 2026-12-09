@@ -38,7 +38,7 @@ jobs:
       label: ${{ steps.decide.outputs.label }}
       should_build: ${{ steps.decide.outputs.should_build }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
 
       - name: Detect latest upstream tag
         id: upstream
@@ -104,7 +104,7 @@ jobs:
     outputs:
       tag: ${{ needs.detect.outputs.tag }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
 
       - name: Free disk on runner
         run: |
@@ -123,7 +123,7 @@ jobs:
           df -h /
 
       - name: Restore source + ccache
-        uses: actions/cache@v5
+        uses: actions/cache@v6.1.0
         with:
           path: |
             src
@@ -183,7 +183,7 @@ jobs:
     if: needs.detect.outputs.should_build == 'true' && inputs.dry_run != true
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
 
       - uses: actions/download-artifact@v8
         with:
